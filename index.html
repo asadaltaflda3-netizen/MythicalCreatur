@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mythical Creatures Explorer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <i class="fas fa-dragon"></i>
+            </div>
+            <div class="loading-text">Entering the Mythical Realm...</div>
+        </div>
+    </div>
+
+    <div class="background-animation">
+        <div class="floating-particle"></div>
+        <div class="floating-particle"></div>
+        <div class="floating-particle"></div>
+        <div class="floating-particle"></div>
+        <div class="floating-particle"></div>
+        <div class="floating-particle"></div>
+        <div class="floating-particle"></div>
+        <div class="floating-particle"></div>
+    </div>
+
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 5L25 15L35 15L27 22L30 32L20 25L10 32L13 22L5 15L15 15L20 5Z" fill="url(#logoGradient)" stroke="url(#logoStroke)" stroke-width="2"/>
+                            <circle cx="20" cy="20" r="3" fill="#ffffff" opacity="0.9"/>
+                            <defs>
+                                <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#ff6b6b;stop-opacity:1" />
+                                    <stop offset="50%" style="stop-color:#4ecdc4;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#ffd93d;stop-opacity:1" />
+                                </linearGradient>
+                                <linearGradient id="logoStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#ffd93d;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#ff6b6b;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <span>Mythical Creatures</span>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="nav-link active" data-section="home">Home</a></li>
+                <li><a href="#" class="nav-link" data-section="creatures">Creatures</a></li>
+                <li><a href="#" class="nav-link" data-section="about">About</a></li>
+                <li><a href="#" class="nav-link" data-section="favorites">Favorites</a></li>
+            </ul>
+            <div class="theme-toggle">
+                <button class="theme-btn" id="themeToggle" onclick="toggleTheme()">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                </button>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <span class="progress-text" id="progressText">0% Explored</span>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        <div class="title-icon">
+                            <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M25 5L30 15L40 15L32 22L35 32L25 25L15 32L18 22L10 15L20 15L25 5Z" fill="url(#titleGradient)" stroke="url(#titleStroke)" stroke-width="2"/>
+                                <circle cx="25" cy="25" r="4" fill="#ffffff" opacity="0.9"/>
+                                <defs>
+                                    <linearGradient id="titleGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#ff6b6b;stop-opacity:1" />
+                                        <stop offset="50%" style="stop-color:#4ecdc4;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#ffd93d;stop-opacity:1" />
+                                    </linearGradient>
+                                    <linearGradient id="titleStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#ffd93d;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#ff6b6b;stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        Mythical Creatures Explorer
+                    </h1>
+                    <p class="hero-subtitle">Journey through the realm of legends and discover the magnificent beings that have captured human imagination for centuries</p>
+                    <button class="cta-button" onclick="navigateToSection('creatures')">
+                        <span>Begin Your Journey</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div class="hero-visual">
+                    <div class="floating-creatures">
+                        <div class="floating-creature dragon">
+                            <span class="hero-emoji">🐉</span>
+                        </div>
+                        <div class="floating-creature phoenix">
+                            <span class="hero-emoji">🔥</span>
+                        </div>
+                        <div class="floating-creature unicorn">
+                            <span class="hero-emoji">🦄</span>
+                        </div>
+                        <div class="floating-creature griffin">
+                            <span class="hero-emoji">🦅</span>
+                        </div>
+                        <div class="floating-creature kraken">
+                            <span class="hero-emoji">🐙</span>
+                        </div>
+                        <div class="floating-creature mermaid">
+                            <span class="hero-emoji">🧜‍♀️</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>Rich Lore</h3>
+                    <p>Discover detailed stories and origins of legendary creatures from cultures around the world</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3>Track Progress</h3>
+                    <p>Monitor your exploration journey and see how many mythical beings you've discovered</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-sparkles"></i>
+                    </div>
+                    <h3>Interactive Experience</h3>
+                    <p>Engage with beautifully animated cards and immersive creature details</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-info-circle"></i>
+                    About Mythical Creatures Explorer
+                </h2>
+                <p class="section-subtitle">Discover the magic behind legendary beings</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="about-info">
+                        <h3>Our Mission</h3>
+                        <p>To bring the fascinating world of mythical creatures to life through beautiful design and engaging storytelling.</p>
+                    </div>
+                </div>
+                
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <div class="about-info">
+                        <h3>Design Philosophy</h3>
+                        <p>We believe in creating experiences that are both visually stunning and intellectually enriching, combining modern aesthetics with timeless mythology.</p>
+                    </div>
+                </div>
+                
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="about-info">
+                        <h3>Crafted with Passion</h3>
+                        <p>Every creature, every animation, and every interaction is carefully crafted to provide an unforgettable exploration experience.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Favorites Section -->
+        <section id="favorites" class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-heart"></i>
+                    Your Favorite Creatures
+                </h2>
+                <p class="section-subtitle">Your personal collection of legendary beings</p>
+            </div>
+            
+            <div class="favorites-grid" id="favoritesGrid">
+                <!-- Favorites will be dynamically added here -->
+            </div>
+            
+            <div class="empty-favorites" id="emptyFavorites">
+                <i class="fas fa-heart"></i>
+                <p>No favorites yet. Start exploring and click the heart icon on creatures to add them to your favorites!</p>
+            </div>
+        </section>
+        <section id="creatures" class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-paw"></i>
+                    Mythical Creatures
+                </h2>
+                <p class="section-subtitle">Click on any creature to learn more about its legend</p>
+            </div>
+            
+            <div class="creatures-grid" id="creaturesGrid">
+                <!-- Creature cards will be dynamically generated here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal -->
+    <div class="modal" id="creatureModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="creature-image" id="modalImage"></div>
+                <div class="creature-info">
+                    <div class="info-section">
+                        <h3>Origin</h3>
+                        <p id="modalOrigin"></p>
+                    </div>
+                    <div class="info-section">
+                        <h3>Description</h3>
+                        <p id="modalDescription"></p>
+                    </div>
+                    <div class="info-section">
+                        <h3>Powers & Abilities</h3>
+                        <ul id="modalPowers"></ul>
+                    </div>
+                    <div class="info-section">
+                        <h3>Weaknesses</h3>
+                        <p id="modalWeaknesses"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

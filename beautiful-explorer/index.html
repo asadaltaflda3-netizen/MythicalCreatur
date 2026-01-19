@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Beautiful Mythical Explorer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Cinzel:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=80&q=60" alt="logo" class="logo">
+        <div class="titles"><h1>Mythical Explorer</h1><small>Discover legendary creatures</small></div>
+      </div>
+      <nav class="top-nav">
+        <button id="btn-home" class="tab active">Home</button>
+        <button id="btn-creatures" class="tab">Creatures</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-area">
+    <section id="home" class="view">
+      <div class="hero">
+        <div class="hero-text">
+          <h2>Explore Legendary Beings</h2>
+          <p>Curated profiles, lore, and interactive cards. Track your exploration and save favorites.</p>
+          <div class="hero-actions">
+            <button id="start-explore" class="btn-accent">Explore creatures</button>
+            <button id="how-it-works" class="btn-ghost">How it works</button>
+          </div>
+        </div>
+        <img class="hero-art" src="https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=900&q=60" alt="mythic">
+      </div>
+    </section>
+
+    <section id="creatures" class="view hidden">
+      <div class="controls">
+        <input id="search" placeholder="Search creatures, e.g. dragon" aria-label="Search creatures">
+        <select id="filter-type"><option value="all">All types</option><option value="beast">Beast</option><option value="spirit">Spirit</option><option value="dragon">Dragon</option></select>
+        <select id="filter-status"><option value="all">Any status</option><option value="viewed">Viewed</option><option value="unviewed">Unviewed</option><option value="favorite">Favorites</option></select>
+        <div class="spacer"></div>
+        <button id="export-json" class="btn-small">Export</button>
+        <button id="reset" class="btn-small danger">Reset</button>
+      </div>
+
+      <div class="progress-area">
+        <div class="progress-label">Exploration progress <span id="progressText">0%</span></div>
+        <div class="progress"><div id="progressFill" class="progress-fill"></div></div>
+      </div>
+
+      <div id="grid" class="grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button id="closeModal" class="modal-close">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">© <span id="year"></span> Mythical Explorer — Crafted with ✨</div>
+  </footer>
+
+  <script src="./app.js" type="module"></script>
+</body>
+</html>
